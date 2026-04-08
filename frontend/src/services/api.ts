@@ -22,7 +22,17 @@ export interface PredictionCandidate {
   driver: string;
   grid_pos: number;
   avg_laptime_sec: number;
-  // ... add more fields later
+  best_laptime_sec: number;
+  laps_completed: number;
+  avg_s1: number;
+  avg_s2: number;
+  avg_s3: number;
+  avg_speed_i1: number;
+  avg_tyrelife: number;
+  pit_count: number;
+  track_temp: number;
+  air_temp: number;
+  rain_prob_pct: number;
 }
 
 export interface PredictedResult {
@@ -102,6 +112,11 @@ export const predictWinner = async (payload: {
   candidates: PredictionCandidate[];
 }): Promise<PredictionResponse> => {
   const res = await api.post('/predict', payload);
+  return res.data;
+};
+
+export const getQualifyingCandidates = async (year: number, gp: string): Promise<PredictionCandidate[]> => {
+  const res = await api.get('/qualifying-candidates', { params: { year, gp } });
   return res.data;
 };
 
